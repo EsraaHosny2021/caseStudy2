@@ -1,19 +1,19 @@
 # caseStudy2
 
-Part 1: Inspect firewalld Daemon State
+## Part 1: Inspect firewalld Daemon State
 Verify that the dynamic firewall management service is installed and operational:
 • Task 1:
 1. Check if the firewalld package is installed on the target machine.
 2. Inspect the service status using systemctl.
 3. Start and enable the service if it is inactive.
-## Commands:
+### Commands:
 dpkg -l | grep firewalld
 cat /etc/os-release
 sudo apt update
 sudo apt install firewalld
 sudo systemctl enable --now firewalld
 systemctl status firewalld
-Output:
+### Output:
 
 
 
@@ -21,77 +21,77 @@ Output:
 
 
 
-Part 2: Audit Firewall Trust Zones
+## Part 2: Audit Firewall Trust Zones
 Examine network segmentation parameters and active interface bindings:
 • Task 2:
 1. Display all available pre-configured firewall zones.
 2. Identify the active zone currently bound to the default network interface.
 3. Inspect the active zone's detailed runtime configuration parameters.
 
-Commands:
+### Commands:
 sudo firewall-cmd --get-zones
 sudo firewall-cmd --get-active-zones
 ZONE=$(sudo firewall-cmd --get-default-zone)
 sudo firewall-cmd --zone="$ZONE" --list-all
-Output:
+### Output:
 
 
-Part 3: Runtime Service Rule Injection
+## Part 3: Runtime Service Rule Injection
 Inject temporary traffic exceptions for web services:
 • Task 3:
 1. Configure firewalld to allow ingress traffic for the http service in the active zone.
 2. Verify that the service appears in the live active zone rules list.
-Commands:
+### Commands:
 sudo firewall-cmd --add-service=http
 sudo firewall-cmd --list-services
-Output:
+### Output:
 
 
-Part 4: Runtime Port Rule Injection
+## Part 4: Runtime Port Rule Injection
 Configure custom application port rules:
 • Task 4:
 1. Allow inbound TCP traffic explicitly on port 8080.
 2. Verify that 8080/tcp is listed in the runtime firewall configurations.
-Commands:
+### Commands:
 sudo firewall-cmd --add-port=8080/tcp
 sudo firewall-cmd --list-ports
 
-Output:
+### Output:
 
 
-Part 5: Ingress Rule Revocation
+## Part 5: Ingress Rule Revocation
 Remove existing service exceptions to validate policy enforcement:
 • Task 5:
 1. Remove the http service exception from the live firewall configuration.
 2. Verify that http traffic is no longer allowed in the active zone rules.
-Commands:
+### Commands:
 sudo firewall-cmd --remove-service=http
 sudo firewall-cmd --list-services
 
-Output:
+### Output:
 
 
-Part 6: Persistent Policy Configuration
+## Part 6: Persistent Policy Configuration
 
 Establish permanent rules that survive service reloads and system reboots:
 • Task 6:
 1. Permanently add the https service to the active zone configuration.
 2. Execute a firewall reload operation to push disk configurations to the live runtime engine.
 3. Verify that the https service remains active in the reloaded configuration.
-Commands:
+### Commands:
 sudo firewall-cmd --permanent --add-service=https
 sudo firewall-cmd --reload
 sudo firewall-cmd --list-services
 
-Output:
+### Output:
 
 
-Part 7: RHEL Administration Practice
+## Part 7: RHEL Administration Practice
 Execute the lifecycle workflow on a Red Hat Enterprise Linux system:
 1. Verify the active zone configuration on the RHEL node.
 2. Manage service exceptions (http, https) and custom ports (8080/tcp).
 3. Apply permanent modifications and reload rules to verify persistence.
-Commands:
+### Commands:
 rpm -q firewalld
 sudo systemctl status firewalld
 ZONE=$(sudo firewall-cmd --get-default-zone)
@@ -102,7 +102,7 @@ sudo firewall-cmd --permanent --zone="$ZONE" --add-port=8080/tcp
 sudo firewall-cmd --reload
 sudo firewall-cmd --zone="$ZONE" --list-all
 
-Output:
+### Output:
 
 
 
@@ -111,7 +111,7 @@ Output:
 
 
 
-Part 8: Ubuntu Administration Practice
+## Part 8: Ubuntu Administration Practice
 Deploy and manage firewalld on an Ubuntu Linux system:
 1. Install firewalld using apt and ensure default firewalls (e.g., ufw) are disabled to prevent rule 
 conflicts.
@@ -119,7 +119,7 @@ conflicts.
 3. Validate zone structures, append services/ports, revoke rules, and enforce permanent 
 configurations.
 
-Commands:
+### Commands:
 sudo apt update
 sudo ufw disable
 sudo apt install -y firewalld
@@ -140,12 +140,12 @@ sudo firewall-cmd --list-all
 
 
 
-Output:
+### Output:
 
 
 
 
-Final Challenge: Complete Web Tier Perimeter Hardening
+## Final Challenge: Complete Web Tier Perimeter Hardening
 Build and verify the final production web server firewall baseline:
 1. Target Policy State:
 o Allowed Services: ssh, http, https
@@ -159,7 +159,7 @@ o Confirm that all three services (ssh, http, https) are present.
 o Confirm that port 8080/tcp is explicitly allowed.
 o Perform a final service reload and verify that the active state matches the intended 
 baseline.
-Commands:
+### Commands:
 ZONE=$(sudo firewall-cmd --get-default-zone)
 sudo firewall-cmd --permanent --zone="$ZONE" --add-service=ssh
 sudo firewall-cmd --permanent --zone="$ZONE" --add-service=http
@@ -175,7 +175,7 @@ sudo firewall-cmd --reload
 sudo firewall-cmd --zone="$ZONE" --list-services
 sudo firewall-cmd --zone="$ZONE" --list-ports
 
-Output:
+### Output:
 
 
 
