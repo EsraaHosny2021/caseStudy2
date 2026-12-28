@@ -14,6 +14,7 @@ Verify that the dynamic firewall management service is installed and operational
 5. sudo systemctl enable --now firewalld
 6. systemctl status firewalld
 ### Output:
+<img width="692" height="509" alt="image" src="https://github.com/user-attachments/assets/ed3177fa-2dac-415b-a27d-6ef61498c369" />
 
 
 
