@@ -20,6 +20,7 @@ Output:
 
 
 
+
 Part 2: Audit Firewall Trust Zones
 Examine network segmentation parameters and active interface bindings:
 • Task 2:
