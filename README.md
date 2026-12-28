@@ -16,10 +16,9 @@ Verify that the dynamic firewall management service is installed and operational
 ### Output:
 <img width="692" height="509" alt="image" src="https://github.com/user-attachments/assets/ed3177fa-2dac-415b-a27d-6ef61498c369" />
 
+<img width="692" height="475" alt="image" src="https://github.com/user-attachments/assets/d3046db5-1618-4678-b418-c2f2d0a90f8d" />
 
-
-
-
+<img width="692" height="440" alt="image" src="https://github.com/user-attachments/assets/8f474339-f33b-4b4b-8da0-71e4176785cc" />
 
 
 ## Part 2: Audit Firewall Trust Zones
@@ -35,6 +34,7 @@ Examine network segmentation parameters and active interface bindings:
 3. ZONE=$(sudo firewall-cmd --get-default-zone)
 4. sudo firewall-cmd --zone="$ZONE" --list-all
 ### Output:
+<img width="692" height="392" alt="image" src="https://github.com/user-attachments/assets/0e1c11ed-95a6-4e16-acf8-5ae52cae2c32" />
 
 
 ## Part 3: Runtime Service Rule Injection
@@ -46,6 +46,7 @@ Inject temporary traffic exceptions for web services:
 1. sudo firewall-cmd --add-service=http
 2. sudo firewall-cmd --list-services
 ### Output:
+<img width="693" height="173" alt="image" src="https://github.com/user-attachments/assets/414a989d-1969-4f48-af31-83f24e2f519d" />
 
 
 ## Part 4: Runtime Port Rule Injection
@@ -58,6 +59,7 @@ Configure custom application port rules:
 2. sudo firewall-cmd --list-ports
 
 ### Output:
+<img width="692" height="194" alt="image" src="https://github.com/user-attachments/assets/02a7bbbf-5907-480d-94eb-69a34a04f6d9" />
 
 
 ## Part 5: Ingress Rule Revocation
@@ -70,6 +72,7 @@ Remove existing service exceptions to validate policy enforcement:
 2. sudo firewall-cmd --list-services
 
 ### Output:
+<img width="692" height="259" alt="image" src="https://github.com/user-attachments/assets/40454e30-e531-480c-afaa-3d4bf5b6030a" />
 
 
 ## Part 6: Persistent Policy Configuration
@@ -85,6 +88,7 @@ Establish permanent rules that survive service reloads and system reboots:
 3. sudo firewall-cmd --list-services
 
 ### Output:
+<img width="692" height="174" alt="image" src="https://github.com/user-attachments/assets/6d4e7681-069b-453e-b758-40fc0998df37" />
 
 
 ## Part 7: RHEL Administration Practice
@@ -105,9 +109,13 @@ Execute the lifecycle workflow on a Red Hat Enterprise Linux system:
 
 ### Output:
 
+<img width="692" height="345" alt="image" src="https://github.com/user-attachments/assets/9baf0cb6-2544-4d9e-b44e-97c09d23d364" />
+<img width="692" height="271" alt="image" src="https://github.com/user-attachments/assets/a5ea942b-39e7-402a-ba52-d6e9c3f36ce9" />
+
+<img width="692" height="344" alt="image" src="https://github.com/user-attachments/assets/3a1b2e17-f2f5-4f92-a479-ae21a34b7c01" />
 
 
-
+<img width="692" height="261" alt="image" src="https://github.com/user-attachments/assets/83b147ed-c563-4e3b-8b83-077bd1afe513" />
 
 
 
@@ -132,17 +140,10 @@ configurations.
 9. sudo firewall-cmd --reload
 10. sudo firewall-cmd --list-all
 
-
-
-
-
-
-
-
-
-
 ### Output:
+<img width="692" height="442" alt="image" src="https://github.com/user-attachments/assets/60b60667-c08a-4c5a-a1d6-d2653436d332" />
 
+<img width="692" height="425" alt="image" src="https://github.com/user-attachments/assets/dbb98100-8383-4073-bdf9-28319c2da8fc" />
 
 
 
@@ -178,6 +179,8 @@ baseline.
 
 ### Output:
 
+<img width="692" height="387" alt="image" src="https://github.com/user-attachments/assets/19880604-6793-43ba-b357-28a67f45dc94" />
+<img width="693" height="262" alt="image" src="https://github.com/user-attachments/assets/6851bbc7-052d-4cd8-bbbe-ed0b10fd3c6c" />
 
 
 
