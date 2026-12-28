@@ -7,12 +7,12 @@ Verify that the dynamic firewall management service is installed and operational
 2. Inspect the service status using systemctl.
 3. Start and enable the service if it is inactive.
 ### Commands:
-# dpkg -l | grep firewalld  
-cat /etc/os-release
-sudo apt update
-sudo apt install firewalld
-sudo systemctl enable --now firewalld
-systemctl status firewalld
+1- $ dpkg -l | grep firewalld  
+2- $ cat /etc/os-release
+3- $ sudo apt update
+4- $ sudo apt install firewalld
+5- $ sudo systemctl enable --now firewalld
+6- $ systemctl status firewalld
 ### Output:
 
 
