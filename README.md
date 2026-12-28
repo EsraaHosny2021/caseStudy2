@@ -2,7 +2,7 @@
 
 ## Part 1: Inspect firewalld Daemon State
 Verify that the dynamic firewall management service is installed and operational:
-• Task 1:
+## • Task 1:
 1. Check if the firewalld package is installed on the target machine.
 2. Inspect the service status using systemctl.
 3. Start and enable the service if it is inactive.
@@ -23,50 +23,50 @@ Verify that the dynamic firewall management service is installed and operational
 
 ## Part 2: Audit Firewall Trust Zones
 Examine network segmentation parameters and active interface bindings:
-• Task 2:
+## • Task 2:
 1. Display all available pre-configured firewall zones.
 2. Identify the active zone currently bound to the default network interface.
 3. Inspect the active zone's detailed runtime configuration parameters.
 
 ### Commands:
-sudo firewall-cmd --get-zones
-sudo firewall-cmd --get-active-zones
-ZONE=$(sudo firewall-cmd --get-default-zone)
-sudo firewall-cmd --zone="$ZONE" --list-all
+1. sudo firewall-cmd --get-zones
+2. sudo firewall-cmd --get-active-zones
+3. ZONE=$(sudo firewall-cmd --get-default-zone)
+4. sudo firewall-cmd --zone="$ZONE" --list-all
 ### Output:
 
 
 ## Part 3: Runtime Service Rule Injection
 Inject temporary traffic exceptions for web services:
-• Task 3:
+## • Task 3:
 1. Configure firewalld to allow ingress traffic for the http service in the active zone.
 2. Verify that the service appears in the live active zone rules list.
 ### Commands:
-sudo firewall-cmd --add-service=http
-sudo firewall-cmd --list-services
+1. sudo firewall-cmd --add-service=http
+2. sudo firewall-cmd --list-services
 ### Output:
 
 
 ## Part 4: Runtime Port Rule Injection
 Configure custom application port rules:
-• Task 4:
+## • Task 4:
 1. Allow inbound TCP traffic explicitly on port 8080.
 2. Verify that 8080/tcp is listed in the runtime firewall configurations.
 ### Commands:
-sudo firewall-cmd --add-port=8080/tcp
-sudo firewall-cmd --list-ports
+1. sudo firewall-cmd --add-port=8080/tcp
+2. sudo firewall-cmd --list-ports
 
 ### Output:
 
 
 ## Part 5: Ingress Rule Revocation
 Remove existing service exceptions to validate policy enforcement:
-• Task 5:
+## • Task 5:
 1. Remove the http service exception from the live firewall configuration.
 2. Verify that http traffic is no longer allowed in the active zone rules.
 ### Commands:
-sudo firewall-cmd --remove-service=http
-sudo firewall-cmd --list-services
+1. sudo firewall-cmd --remove-service=http
+2. sudo firewall-cmd --list-services
 
 ### Output:
 
@@ -74,14 +74,14 @@ sudo firewall-cmd --list-services
 ## Part 6: Persistent Policy Configuration
 
 Establish permanent rules that survive service reloads and system reboots:
-• Task 6:
+## • Task 6:
 1. Permanently add the https service to the active zone configuration.
 2. Execute a firewall reload operation to push disk configurations to the live runtime engine.
 3. Verify that the https service remains active in the reloaded configuration.
 ### Commands:
-sudo firewall-cmd --permanent --add-service=https
-sudo firewall-cmd --reload
-sudo firewall-cmd --list-services
+1. sudo firewall-cmd --permanent --add-service=https
+2. sudo firewall-cmd --reload
+3. sudo firewall-cmd --list-services
 
 ### Output:
 
@@ -92,15 +92,15 @@ Execute the lifecycle workflow on a Red Hat Enterprise Linux system:
 2. Manage service exceptions (http, https) and custom ports (8080/tcp).
 3. Apply permanent modifications and reload rules to verify persistence.
 ### Commands:
-rpm -q firewalld
-sudo systemctl status firewalld
-ZONE=$(sudo firewall-cmd --get-default-zone)
-sudo firewall-cmd --zone="$ZONE" --list-all
-sudo firewall-cmd --permanent --zone="$ZONE" --add-service=http
-sudo firewall-cmd --permanent --zone="$ZONE" --add-service=https
-sudo firewall-cmd --permanent --zone="$ZONE" --add-port=8080/tcp
-sudo firewall-cmd --reload
-sudo firewall-cmd --zone="$ZONE" --list-all
+1. rpm -q firewalld
+2. sudo systemctl status firewalld
+3. ZONE=$(sudo firewall-cmd --get-default-zone)
+4. sudo firewall-cmd --zone="$ZONE" --list-all
+5. sudo firewall-cmd --permanent --zone="$ZONE" --add-service=http
+6. sudo firewall-cmd --permanent --zone="$ZONE" --add-service=https
+7. sudo firewall-cmd --permanent --zone="$ZONE" --add-port=8080/tcp
+8. sudo firewall-cmd --reload
+9. sudo firewall-cmd --zone="$ZONE" --list-all
 
 ### Output:
 
@@ -120,16 +120,16 @@ conflicts.
 configurations.
 
 ### Commands:
-sudo apt update
-sudo ufw disable
-sudo apt install -y firewalld
-sudo systemctl enable --now firewalld
-sudo firewall-cmd --get-active-zones
-sudo firewall-cmd --add-service=http
-sudo firewall-cmd --remove-service=http
-sudo firewall-cmd --permanent --add-port=8080/tcp
-sudo firewall-cmd --reload
-sudo firewall-cmd --list-all
+1. sudo apt update
+2. sudo ufw disable
+3. sudo apt install -y firewalld
+4. sudo systemctl enable --now firewalld
+5. sudo firewall-cmd --get-active-zones
+6. sudo firewall-cmd --add-service=http
+7. sudo firewall-cmd --remove-service=http
+8. sudo firewall-cmd --permanent --add-port=8080/tcp
+9. sudo firewall-cmd --reload
+10. sudo firewall-cmd --list-all
 
 
 
@@ -160,20 +160,20 @@ o Confirm that port 8080/tcp is explicitly allowed.
 o Perform a final service reload and verify that the active state matches the intended 
 baseline.
 ### Commands:
-ZONE=$(sudo firewall-cmd --get-default-zone)
-sudo firewall-cmd --permanent --zone="$ZONE" --add-service=ssh
-sudo firewall-cmd --permanent --zone="$ZONE" --add-service=http
-sudo firewall-cmd --permanent --zone="$ZONE" --add-service=https
-sudo firewall-cmd --permanent --zone="$ZONE" --add-port=8080/tcp
-sudo firewall-cmd --reload
-sudo firewall-cmd --zone="$ZONE" --list-all
-sudo firewall-cmd --zone="$ZONE" --query-service=ssh
-sudo firewall-cmd --zone="$ZONE" --query-service=http
-sudo firewall-cmd --zone="$ZONE" --query-service=https
-sudo firewall-cmd --zone="$ZONE" --query-port=8080/tcp
-sudo firewall-cmd --reload
-sudo firewall-cmd --zone="$ZONE" --list-services
-sudo firewall-cmd --zone="$ZONE" --list-ports
+1. ZONE=$(sudo firewall-cmd --get-default-zone)
+2. sudo firewall-cmd --permanent --zone="$ZONE" --add-service=ssh
+3. sudo firewall-cmd --permanent --zone="$ZONE" --add-service=http
+4. sudo firewall-cmd --permanent --zone="$ZONE" --add-service=https
+5. sudo firewall-cmd --permanent --zone="$ZONE" --add-port=8080/tcp
+6. sudo firewall-cmd --reload
+7. sudo firewall-cmd --zone="$ZONE" --list-all
+8. sudo firewall-cmd --zone="$ZONE" --query-service=ssh
+9. sudo firewall-cmd --zone="$ZONE" --query-service=http
+10. sudo firewall-cmd --zone="$ZONE" --query-service=https
+11. sudo firewall-cmd --zone="$ZONE" --query-port=8080/tcp
+12. sudo firewall-cmd --reload
+13. sudo firewall-cmd --zone="$ZONE" --list-services
+14. sudo firewall-cmd --zone="$ZONE" --list-ports
 
 ### Output:
 
